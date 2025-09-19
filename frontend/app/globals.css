@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
-.cl-organizationSwitcherPopoverActionButton {
+.cl-organizationSwitcherPopoverActionButton__createOrganization {
   display: none;
 }
+
 .cl-organizationSwitcherPopoverFooter {
   display: none;
 }
