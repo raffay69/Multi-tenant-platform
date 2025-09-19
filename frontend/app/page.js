@@ -80,7 +80,7 @@ function Main() {
 
   async function fetchApprovals() {
     const res = await axios.get(
-      "http://localhost:4000/admin/waiting-for-approval",
+      "https://multi-tenant-platform.onrender.com/admin/waiting-for-approval",
       {
         headers: {
           Authorization: `Bearer ${await getToken({
@@ -124,7 +124,7 @@ function Main() {
   async function handleApprove(id, slug) {
     try {
       const res = await axios.post(
-        `http://localhost:4000/admin/tenant/${slug}/upgrade`,
+        `https://multi-tenant-platform.onrender.com/admin/tenant/${slug}/upgrade`,
         {
           id,
         },

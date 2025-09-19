@@ -97,11 +97,16 @@ function Main() {
   }, [isLoaded, isSignedIn]);
 
   async function fetchAllNotes() {
-    const res = await axios.get("http://localhost:4000/member/note", {
-      headers: {
-        Authorization: `Bearer ${await getToken({ template: "custom_token" })}`,
-      },
-    });
+    const res = await axios.get(
+      "https://multi-tenant-platform.onrender.com/member/note",
+      {
+        headers: {
+          Authorization: `Bearer ${await getToken({
+            template: "custom_token",
+          })}`,
+        },
+      }
+    );
     setNotes(res.data);
   }
 
@@ -109,7 +114,7 @@ function Main() {
     try {
       setStatusLoading(true);
       const res = await axios.get(
-        "http://localhost:4000/member/membership-status",
+        "https://multi-tenant-platform.onrender.com/member/membership-status",
         {
           headers: {
             Authorization: `Bearer ${await getToken({
@@ -130,13 +135,16 @@ function Main() {
 
   async function handleClick() {
     try {
-      const res = await axios.get("http://localhost:4000/member/upgrade", {
-        headers: {
-          Authorization: `Bearer ${await getToken({
-            template: "custom_token",
-          })}`,
-        },
-      });
+      const res = await axios.get(
+        "https://multi-tenant-platform.onrender.com/member/upgrade",
+        {
+          headers: {
+            Authorization: `Bearer ${await getToken({
+              template: "custom_token",
+            })}`,
+          },
+        }
+      );
       if (res.status === 200) {
         toast(
           "Successfully applied for pro membership, wait for admins approval"
@@ -153,7 +161,7 @@ function Main() {
     try {
       if (!newNote.trim()) return;
       const res = await axios.post(
-        "http://localhost:4000/member/note",
+        "https://multi-tenant-platform.onrender.com/member/note",
         {
           note: newNote.trim(),
         },
@@ -177,7 +185,7 @@ function Main() {
   const handleDelete = async (_id) => {
     try {
       const res = await axios.delete(
-        `http://localhost:4000/member/note/${_id}`,
+        `https://multi-tenant-platform.onrender.com/member/note/${_id}`,
         {
           headers: {
             Authorization: `Bearer ${await getToken({
@@ -202,7 +210,7 @@ function Main() {
   const handleSave = async (_id) => {
     try {
       const res = await axios.put(
-        `http://localhost:4000/member/note/${_id}`,
+        `https://multi-tenant-platform.onrender.com/member/note/${_id}`,
         {
           newNote: editText.trim(),
         },
