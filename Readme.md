@@ -147,17 +147,24 @@ const noteSchema = new Schema({
 
 ## 🌐 Deployment URLs
 
-- **Frontend (Next.js)** → [your-frontend-url]
-- **Backend (Express API)** → [your-backend-url]
+- **Frontend (Next.js)** → [https://multi-tenant-platform-six.vercel.app/]
+- **Backend (Express API)** → [https://multi-tenant-platform.onrender.com]
 
 Example:
 
 - **Admin Panel**:  
-  `[your-frontend-url]` → Login with tenant’s Admin account.
+  `https://multi-tenant-platform-six.vercel.app/` → Login with tenant’s Admin account.
+
+# Tenant URLs
+
+Normally tenants use subdomains (e.g. `acme.myapp.com`).  
+Vercel’s `*.vercel.app` doesn’t allow wildcards on its domain, so we use:
+https://multi-tenant-platform-six.vercel.app/?tenant=acme
+Later, a custom domain will enable real subdomains.
 
 - **Tenant Subdomains**:
-  - `acme.[your-frontend-url]` → Login with Acme accounts.
-  - `globex.[your-frontend-url]` → Login with Globex accounts.
+  - `https://multi-tenant-platform-six.vercel.app/?tenant=acme` → Login with Acme accounts.
+  - `https://multi-tenant-platform-six.vercel.app/?tenant=globex` → Login with Globex accounts.
 
 ---
 
@@ -165,12 +172,12 @@ Example:
 
 1. **Admin Login**
 
-   - Go to `[your-frontend-url]`
+   - Go to `https://multi-tenant-platform-six.vercel.app/`
    - Login with the admin account of the tenant (`admin@acme.test` or `admin@globex.test`).
    - Manage members, approve Pro plan upgrades.
 
 2. **Member Login**
-   - Go to `acme.[your-frontend-url]` (for Acme) or `globex.[your-frontend-url]` (for Globex).
+   - Go to `https://multi-tenant-platform-six.vercel.app/?tenant=acme` (for Acme) or `https://multi-tenant-platform-six.vercel.app/?tenant=globex` (for Globex).
    - Login with the respective member account.
    - Create notes (max 3 in Free plan).
    - Request upgrade if needed.
